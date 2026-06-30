@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Phân tích Rủi ro AI — Ngành Giáo dục</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --primary-dark: #1d4ed8;
+            --secondary: #4f46e5;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --danger: #dc2626;
+            --neutral-50: #f8fafc;
+            --neutral-100: #f1f5f9;
+            --neutral-200: #e2e8f0;
+            --neutral-300: #cbd5e1;
+            --neutral-700: #334155;
+            --neutral-800: #1e293b;
+            --neutral-900: #0f172a;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--neutral-50);
+            color: var(--neutral-700);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(22, 163, 74, 0.03) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--neutral-900);
+            font-weight: 700;
+        }
+
+        /* Container */
+        .app-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--neutral-200);
+            position: relative;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-title h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--neutral-900) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-title p {
+            font-size: 0.875rem;
+            color: var(--neutral-700);
+            font-weight: 500;
+        }
+
+        .student-info {
+            text-align: right;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .student-info span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--neutral-700);
+        }
+
+        .student-info strong {
+            font-size: 0.9rem;
+            color: var(--neutral-900);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.375rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            border: none;
+            background: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--neutral-700);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background-color: var(--neutral-100);
+            color: var(--neutral-900);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-title-border {
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-low { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .badge-medium { background-color: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+        .badge-high { background-color: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+        .badge-critical { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+            background: white;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.925rem;
+        }
+
+        th {
+            background-color: var(--neutral-100);
+            color: var(--neutral-900);
+            font-weight: 600;
+            padding: 1rem;
+            border-bottom: 2px solid var(--neutral-200);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid var(--neutral-200);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(248, 250, 252, 0.8);
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .student-info {
+                text-align: left;
+                width: 100%;
+            }
+        }
+
+        /* Overview Tab styles */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(79, 70, 229, 0.05) 100%);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .hero-section h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neutral-900) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-section p {
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            color: var(--neutral-700);
+        }
+
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--neutral-700);
+            border: 1px solid var(--neutral-300);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--neutral-100);
+            color: var(--neutral-900);
+        }
+
+        /* Case Studies Tab styles */
+        .case-navigator {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .case-nav-card {
+            flex: 1;
+            background: white;
+            border: 1px solid var(--neutral-200);
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-nav-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .case-nav-card.active {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .case-nav-number {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .case-nav-title h4 {
+            font-size: 0.95rem;
+            color: var(--neutral-900);
+        }
+
+        .case-nav-title p {
+            font-size: 0.75rem;
+            color: var(--neutral-700);
+        }
+
+        .case-detail-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .case-detail-section.active {
+            display: block;
+        }
+
+        .brief-case-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .case-navigator {
+                flex-direction: column;
+            }
+            .brief-case-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .brief-table-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--neutral-200);
+            overflow: hidden;
+        }
+
+        .brief-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        .brief-row:last-child {
+            border-bottom: none;
+        }
+
+        .brief-label {
+            background-color: var(--neutral-100);
+            font-weight: 600;
+            padding: 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            color: var(--neutral-900);
+            display: flex;
+            align-items: center;
+        }
+
+        .brief-val {
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .source-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Pattern List */
+        .pattern-list {
+            list-style-type: none;
+        }
+
+        .pattern-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pattern-item::before {
+            content: "\f05a";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Q&A Section */
+        .qa-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .qa-item {
+            background-color: var(--neutral-50);
+            border: 1px solid var(--neutral-200);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .qa-item:hover {
+            border-color: var(--primary-light);
+            background-color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .qa-question {
+            font-size: 1rem;
+            color: var(--neutral-900);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qa-question i {
+            color: var(--primary);
+        }
+
+        .qa-answer {
+            font-size: 0.925rem;
+            color: var(--neutral-700);
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--neutral-200);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-title">
+                    <h1>Phân tích Rủi ro AI (AI Risk & Harm Map)</h1>
+                    <p>Ngành Giáo dục / AI Tutor & So sánh liên ngành</p>
+                </div>
+            </div>
+            <div class="student-info">
+                <span>Học viên thực hiện</span>
+                <strong>Nguyễn Văn Đoan (2A202600795)</strong>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('overview')">
+                <i class="fa-solid fa-house"></i> Tổng Quan
+            </button>
+            <button class="tab-btn" onclick="switchTab('snapshot')">
+                <i class="fa-solid fa-shield-halved"></i> Đánh Giá Ngành
+            </button>
+            <button class="tab-btn" onclick="switchTab('cases')">
+                <i class="fa-solid fa-magnifying-glass-chart"></i> 3 Case Study
+            </button>
+            <button class="tab-btn" onclick="switchTab('comparison')">
+                <i class="fa-solid fa-code-compare"></i> So Sánh Liên Ngành
+            </button>
+        </nav>
+
+        <!-- Tab: Overview -->
+        <div id="overview" class="tab-content active">
+            <div class="hero-section">
+                <h2>Báo Cáo Nghiên Cứu Rủi Ro AI</h2>
+                <p>Nghiên cứu về các lỗ hổng hệ thống, các rủi ro xã hội và tác hại tiềm tàng khi triển khai Trí tuệ Nhân tạo trong giáo dục và học tập cá nhân hóa. Phân tích dựa trên các biến cố có thật trên toàn cầu bằng phương pháp Harm Map.</p>
+                <div class="quick-links">
+                    <button class="btn btn-primary" onclick="switchTab('cases')">
+                        Xem các Case Study <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-outline" onclick="switchTab('snapshot')">
+                        Xem Đánh giá rủi ro ngành
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title-border">Mục tiêu bài Lab</h3>
+                    <p style="margin-bottom: 1rem;">Mục tiêu của bài nghiên cứu này là tìm kiếm và làm rõ các case study thực tế nơi AI gây ra rủi ro hoặc tác hại ngoài ý muốn, sau đó phân tích các tác hại đó qua mô hình <strong>Harm Map Worksheet</strong> dựa trên:</p>
+                    <ul style="padding-left: 1.25rem; margin-bottom: 1rem;">
+                        <li><strong>Failure Mode</strong>: Phân loại cơ chế lỗi (ảo giác, thiên vị, ỷ lại...)</li>
+                        <li><strong>Layer bắt đầu lỗi</strong>: Lỗi từ mô hình, giao diện hay kiểm duyệt an toàn</li>
+                        <li><strong>Harm Lens</strong>: Loại tác hại gây ra (mất cơ hội, dữ liệu, phẩm giá...)</li>
+                        <li><strong>4 Chỉ số Đánh giá</strong>: Mức độ nghiêm trọng (Severity), Quy mô (Scale), Khả năng xảy ra (Probability), Tần suất (Frequency).</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title-border">Ngành lựa chọn: Giáo dục / AI Tutor</h3>
+                    <p style="margin-bottom: 1rem;">Trong làn sóng EdTech, các trợ lý AI và công cụ chấm điểm tự động đang được triển khai nhanh chóng để tối ưu hóa chi phí. Tuy nhiên, việc áp dụng công nghệ chưa chín muồi lên đối tượng học sinh (nhất là trẻ em) gây ra những hệ lụy sâu sắc:</p>
+                    <div style="display: flex; gap: 1rem; align-items: center; background-color: var(--primary-light); padding: 1rem; border-radius: 10px; border: 1px solid rgba(37, 99, 235, 0.1);">
+                        <i class="fa-solid fa-triangle-exclamation" style="font-size: 1.5rem; color: var(--primary);"></i>
+                        <span style="font-size: 0.9rem; font-weight: 500; color: var(--neutral-900);">Rủi ro lớn nhất nằm ở việc học sinh tin cậy mù quáng (over-reliance) vào thông tin sai lệch từ AI và nguy cơ bất bình đẳng trong đánh giá năng lực.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Industry Snapshot -->
+        <div id="snapshot" class="tab-content">
+            <div class="card">
+                <h3 class="card-title-border">Đánh Giá Sơ Bộ Rủi Ro Ngành Giáo Dục / AI Tutor</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 0.95rem; color: var(--neutral-700);">Bảng đánh giá này được lập trước khi đi sâu phân tích các case study, phản ánh cấu trúc rủi ro đặc thù của việc ứng dụng AI vào học đường.</p>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Câu hỏi đánh giá</th>
+                                <th style="width: 20%; text-align: center;">Mức độ rủi ro</th>
+                                <th style="width: 50%;">Lý do cụ thể</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Nếu AI sai, có thể gây hại thể chất không?</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-low">Low</span></td>
+                                <td>AI tutor hoạt động trong môi trường phần mềm để truyền đạt kiến thức hoặc chấm điểm. Nó không vận hành máy móc hay đưa ra chỉ định y khoa sinh mạng nên hầu như không gây hại vật lý trực tiếp.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AI có ảnh hưởng đến quyết định hệ trọng không?</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-high">High</span></td>
+                                <td>AI chấm điểm tự động (AI graders) hoặc công cụ đánh giá năng lực để xếp lớp, tuyển sinh, cấp học bổng có ảnh hưởng mang tính quyết định đến cơ hội phát triển lâu dài của học sinh.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hệ thống có động tới dữ liệu nhạy cảm không?</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-high">High</span></td>
+                                <td>Đối tượng tương tác chính là học sinh K-12. Hệ thống lưu trữ thông tin cá nhân, lịch sử học tập và các cuộc hội thoại trò chuyện riêng tư của trẻ em dưới 13 tuổi, đòi hỏi bảo mật cực cao (COPPA/GDPR).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nếu sai, hậu quả có khó đảo ngược không?</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-medium">Medium</span></td>
+                                <td>Các thông tin sai hoặc điểm số sai có thể được đính chính hoặc chấm lại bằng tay. Tuy nhiên, tổn thương về mặt tâm lý (học sinh bị mất tự tin) hoặc lỡ các thời hạn nộp hồ sơ đại học là rất khó khắc phục.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nếu triển khai rộng, blast radius có lớn không?</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-high">High</span></td>
+                                <td>Các dự án EdTech thường được mua bản quyền đồng loạt bởi toàn bộ một học khu lớn (ví dụ: LAUSD với 500,000 học sinh) hoặc các nền tảng trực tuyến lớn, khiến một lỗi hệ thống sẽ ngay lập tức tác động tới hàng triệu người học.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Có cần human review hoặc escalation không?</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-high">High</span></td>
+                                <td>Bắt buộc phải có kênh khiếu nại (escalation path) để phụ huynh và học sinh yêu cầu giáo viên hoặc hội đồng chuyên môn con người chấm lại hoặc giải thích lại khi AI có sai sót.</td>
+                            </tr>
+                            <tr style="background-color: var(--primary-light);">
+                                <td><strong>Risk profile tổng thể của ngành</strong></td>
+                                <td style="text-align: center;"><span class="badge badge-high" style="background-color: #3b82f6; color: white; border: none;">Medium to High</span></td>
+                                <td><strong>Rủi ro thể chất thấp, nhưng rủi ro về quyền riêng tư trẻ em, chất lượng kiến thức (ảo giác) và tính công bằng trong giáo dục lại rất cao.</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title-border">Tổng Hợp Pattern Rủi Ro Ngành</h3>
+                <ul class="pattern-list">
+                    <li class="pattern-item">
+                        <strong>Ảo giác kiến thức & Sự ỷ lại (Over-reliance):</strong>
+                        Học sinh nhỏ tuổi thường tin tưởng tuyệt đối vào AI. Khi mô hình LLM đưa ra thông tin sai lệch nhưng với lập luận rất tự tin (nhất là trong toán học), học sinh sẽ tiếp thu kiến thức sai lệch, ảnh hưởng đến tư duy logic.
+                    </li>
+                    <li class="pattern-item">
+                        <strong>Rủi ro bảo mật thông tin trẻ em:</strong>
+                        Dữ liệu tương tác và trò chuyện của trẻ em được gửi lên đám mây của bên thứ ba. Sự thiếu hụt các quy trình bảo mật nghiêm ngặt từ các startup EdTech dễ dẫn đến việc rò rỉ thông tin cá nhân của học sinh khi hệ thống bị tấn công hoặc khi nhà cung cấp phá sản.
+                    </li>
+                    <li class="pattern-item">
+                        <strong>Sự cứng nhắc của thuật toán (Algorithmic Rigidity):</strong>
+                        Chấm điểm bằng AI thiếu đi tính linh hoạt của con người trước sự sáng tạo hoặc các lỗi diễn đạt nhỏ, dẫn đến việc đánh giá bất công (điểm 0 hàng loạt), tước đi cơ hội học tập chính đáng của người học.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab: Case Studies -->
+        <div id="cases" class="tab-content">
+            <!-- Case Study Selector -->
+            <div class="case-navigator">
+                <div class="case-nav-card active" onclick="switchCase(1)" id="case-card-1">
+                    <div class="case-nav-number">1</div>
+                    <div class="case-nav-title">
+                        <h4>LAUSD Ed & AllHere</h4>
+                        <p>Sụp đổ công nghệ & Rò rỉ dữ liệu</p>
+                    </div>
+                </div>
+                <div class="case-nav-card" onclick="switchCase(2)" id="case-card-2">
+                    <div class="case-nav-number">2</div>
+                    <div class="case-nav-title">
+                        <h4>Texas STAAR AI Grading</h4>
+                        <p>Chấm điểm tự động cứng nhắc</p>
+                    </div>
+                </div>
+                <div class="case-nav-card" onclick="switchCase(3)" id="case-card-3">
+                    <div class="case-nav-number">3</div>
+                    <div class="case-nav-title">
+                        <h4>Khanmigo Math Errors</h4>
+                        <p>Ảo giác kiến thức học đường</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 1 Details -->
+            <div id="case-details-1" class="case-detail-section active">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="card-title-border">Tóm tắt sự cố (Brief Case)</h3>
+                        <div class="brief-table-card">
+                            <div class="brief-row">
+                                <div class="brief-label">Tên case</div>
+                                <div class="brief-val">LAUSD Ed & AllHere Collapse</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Tổ chức / Sản phẩm</div>
+                                <div class="brief-val">Học khu Los Angeles (LAUSD) & AllHere Education</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Use Case AI</div>
+                                <div class="brief-val">Trợ lý học tập cá nhân hóa dạng chatbot cho học sinh và phụ huynh.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Thời điểm</div>
+                                <div class="brief-val">Tháng 3/2024 (Ra mắt) – Tháng 6/2024 (Ngừng hoạt động)</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Sự việc xảy ra</div>
+                                <div class="brief-val">3 tháng sau khi ra mắt, đối tác phát triển AllHere Education đột ngột cạn tiền, sa thải nhân viên và phá sản. Hệ thống AI "Ed" bị dừng hoạt động. CEO của AllHere sau đó bị bắt vì tội lừa đảo huy động vốn, dự án bị FBI điều tra.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Số liệu chính</div>
+                                <div class="brief-val">Hợp đồng trị giá <strong>6 triệu USD</strong> (đã trả <strong>3 triệu USD</strong>); ảnh hưởng đến <strong>500,000 học sinh</strong>.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Nguồn trích dẫn</div>
+                                <div class="brief-val">
+                                    <a class="source-link" href="https://www.latimes.com" target="_blank"><i class="fa-solid fa-newspaper"></i> Los Angeles Times (06/2024)</a><br>
+                                    <a class="source-link" href="https://www.justice.gov" target="_blank"><i class="fa-solid fa-scale-balanced"></i> U.S. DOJ Press Release (11/2024)</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title-border">Bản đồ tác hại (Harm Map)</h3>
+                        <div class="brief-table-card">
+                            <div class="brief-row">
+                                <div class="brief-label">High-risk moment</div>
+                                <div class="brief-val">Nhà cung cấp bên thứ ba đột ngột phá sản, ngừng dịch vụ mà không bàn giao hệ thống và dữ liệu an toàn.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Failure Mode</div>
+                                <div class="brief-val"><strong>Escalation failure</strong> (Không có phương án dự phòng) / <strong>Privacy leak</strong> (Rủi ro lộ dữ liệu nhạy cảm).</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Layer bắt đầu lỗi</div>
+                                <div class="brief-val"><strong>UX / Safety</strong> (Thiếu quy trình thẩm định nhà cung cấp và thiết kế an toàn hệ thống).</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Harm Lens</div>
+                                <div class="brief-val"><strong>Privacy loss</strong> (Rò rỉ dữ liệu trẻ em) & <strong>Opportunity loss</strong> (Gián đoạn học tập).</div>
+                            </div>
+                            <div class="brief-row" style="grid-template-columns: 1fr 1.5fr 1.5fr;">
+                                <div class="brief-label" style="grid-column: span 1;">Chỉ số rủi ro</div>
+                                <div class="brief-val" style="border-right: 1px solid var(--neutral-100);">
+                                    Severity: <span class="badge badge-high">High</span><br>
+                                    Scale: <span class="badge badge-high">High</span>
+                                </div>
+                                <div class="brief-val">
+                                    Probability: <span class="badge badge-medium">Medium</span><br>
+                                    Frequency: <span class="badge badge-low">Low</span>
+                                </div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Tại sao gây hại?</div>
+                                <div class="brief-val">Học khu phó mặc dữ liệu của hơn 500,000 học sinh cho một bên thứ ba không ổn định tài chính. Sự sụp đổ đột ngột làm lãng phí 3 triệu USD tiền thuế và đặt dữ liệu trẻ em trước nguy cơ bị phát tán trong quá trình thanh lý tài sản.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 2 Details -->
+            <div id="case-details-2" class="case-detail-section">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="card-title-border">Tóm tắt sự cố (Brief Case)</h3>
+                        <div class="brief-table-card">
+                            <div class="brief-row">
+                                <div class="brief-label">Tên case</div>
+                                <div class="brief-val">Texas STAAR AI Grading Spike</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Tổ chức / Sản phẩm</div>
+                                <div class="brief-val">Cơ quan Giáo dục Texas (TEA) / Automated Scoring Engine (ASE)</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Use Case AI</div>
+                                <div class="brief-val">Tự động chấm điểm bài viết tự luận của học sinh trong kỳ thi bang STAAR.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Thời điểm</div>
+                                <div class="brief-val">Mùa xuân năm 2024</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Sự việc xảy ra</div>
+                                <div class="brief-val">Nhằm tiết kiệm chi phí thuê người chấm bài, bang Texas triển khai AI chấm thi tự luận. Kết quả là số bài thi viết bị điểm 0 tuyệt đối tăng vọt bất thường. Giáo viên và phụ huynh khiếu nại AI chấm điểm máy móc, phạt oan các bài viết sáng tạo của học sinh.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Số liệu chính</div>
+                                <div class="brief-val"><strong>35% học sinh</strong> nhận điểm 0 ở phần thi viết (tăng khoảng <strong>140,000 bài thi bị điểm 0</strong> so với năm trước); tiết kiệm <strong>15-20 triệu USD</strong>.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Nguồn trích dẫn</div>
+                                <div class="brief-val">
+                                    <a class="source-link" href="https://www.texastribune.org" target="_blank"><i class="fa-solid fa-newspaper"></i> The Texas Tribune (04/2024)</a><br>
+                                    <a class="source-link" href="https://www.texasstandard.org" target="_blank"><i class="fa-solid fa-radio"></i> Texas Standard (07/2024)</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title-border">Bản đồ tác hại (Harm Map)</h3>
+                        <div class="brief-table-card">
+                            <div class="brief-row">
+                                <div class="brief-label">High-risk moment</div>
+                                <div class="brief-val">Hệ thống AI chấm thi tự động đánh giá sai lệch các câu trả lời tự luận mà không có cơ chế đối chiếu người chấm ngay từ đầu.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Failure Mode</div>
+                                <div class="brief-val"><strong>Bias / fairness</strong> (Sự cứng nhắc của thuật toán) / <strong>Hallucination</strong> (Đánh giá sai năng lực học sinh).</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Layer bắt đầu lỗi</div>
+                                <div class="brief-val"><strong>Model / Grounding</strong> (Mô hình huấn luyện thiếu dữ liệu đa dạng và khả năng hiểu ngôn ngữ sáng tạo tự nhiên).</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Harm Lens</div>
+                                <div class="brief-val"><strong>Opportunity loss</strong> (Bất công học tập, mất cơ hội lên lớp) & <strong>Dignity loss</strong> (Tổn thương tinh thần học sinh).</div>
+                            </div>
+                            <div class="brief-row" style="grid-template-columns: 1fr 1.5fr 1.5fr;">
+                                <div class="brief-label" style="grid-column: span 1;">Chỉ số rủi ro</div>
+                                <div class="brief-val" style="border-right: 1px solid var(--neutral-100);">
+                                    Severity: <span class="badge badge-high">High</span><br>
+                                    Scale: <span class="badge badge-high">High</span>
+                                </div>
+                                <div class="brief-val">
+                                    Probability: <span class="badge badge-high">High</span><br>
+                                    Frequency: <span class="badge badge-high">High</span>
+                                </div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Tại sao gây hại?</div>
+                                <div class="brief-val">Chấn chỉnh hoặc thi lại do bị chấm điểm 0 oan từ AI gây ra sự ức chế tâm lý nặng nề cho học sinh. Triển khai chấm điểm AI hàng loạt khi chưa hoàn thiện làm mất đi cơ hội giáo dục công bằng và xói mòn lòng tin vào hệ thống giáo dục công lập.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 3 Details -->
+            <div id="case-details-3" class="case-detail-section">
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="card-title-border">Tóm tắt sự cố (Brief Case)</h3>
+                        <div class="brief-table-card">
+                            <div class="brief-row">
+                                <div class="brief-label">Tên case</div>
+                                <div class="brief-val">Khanmigo Math Hallucinations</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Tổ chức / Sản phẩm</div>
+                                <div class="brief-val">Khan Academy / Khanmigo (Tích hợp OpenAI GPT-4)</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Use Case AI</div>
+                                <div class="brief-val">Gia sư AI đồng hành hướng dẫn giải bài tập toán học theo phương pháp Socratic.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Thời điểm</div>
+                                <div class="brief-val">Năm 2023 - 2024</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Sự việc xảy ra</div>
+                                <div class="brief-val">Trong quá trình học sinh sử dụng thực tế, Khanmigo thường xuyên giải toán sai (phép nhân cơ bản, giải phương trình). Khi học sinh đưa ra đáp án đúng, AI vẫn kiên quyết khẳng định học sinh sai và bắt học sinh làm theo hướng giải sai của AI.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Số liệu chính</div>
+                                <div class="brief-val">Thử nghiệm trên **10,000+ học sinh và giáo viên**; ghi nhận hàng loạt ảnh chụp màn hình AI tính toán sai các phép toán như $9 \times 4$ hoặc chia số thập phân.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Nguồn trích dẫn</div>
+                                <div class="brief-val">
+                                    <a class="source-link" href="https://www.edweek.org" target="_blank"><i class="fa-solid fa-newspaper"></i> Education Week (05/2023)</a><br>
+                                    <a class="source-link" href="https://www.kqed.org" target="_blank"><i class="fa-solid fa-microphone"></i> KQED MindShift (05/2024)</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title-border">Bản đồ tác hại (Harm Map)</h3>
+                        <div class="brief-table-card">
+                            <div class="brief-row">
+                                <div class="brief-label">High-risk moment</div>
+                                <div class="brief-val">AI tutor đưa ra hướng dẫn sai hoặc kết quả sai nhưng trình bày với thái độ vô cùng tự tin, bắt ép học sinh tin theo.</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Failure Mode</div>
+                                <div class="brief-val"><strong>Hallucination</strong> (Ảo giác số học) / <strong>Over-reliance</strong> (ỷ lại vào AI mà nghi ngờ bản thân).</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Layer bắt đầu lỗi</div>
+                                <div class="brief-val"><strong>Model</strong> (Bản chất LLM là ghép từ ngữ theo xác suất, không phải tính toán logic số học).</div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Harm Lens</div>
+                                <div class="brief-val"><strong>Misinformation</strong> (Cung cấp kiến thức sai) & <strong>Dignity loss</strong> (Tổn hại sự tự tin của người học).</div>
+                            </div>
+                            <div class="brief-row" style="grid-template-columns: 1fr 1.5fr 1.5fr;">
+                                <div class="brief-label" style="grid-column: span 1;">Chỉ số rủi ro</div>
+                                <div class="brief-val" style="border-right: 1px solid var(--neutral-100);">
+                                    Severity: <span class="badge badge-medium">Medium</span><br>
+                                    Scale: <span class="badge badge-medium">Medium to High</span>
+                                </div>
+                                <div class="brief-val">
+                                    Probability: <span class="badge badge-high">High</span><br>
+                                    Frequency: <span class="badge badge-high">High</span>
+                                </div>
+                            </div>
+                            <div class="brief-row">
+                                <div class="brief-label">Tại sao gây hại?</div>
+                                <div class="brief-val">Học sinh K-12 đang trong giai đoạn tiếp thu kiến thức nền tảng. Khi AI hướng dẫn sai, học sinh sẽ bị nhiễu loạn kiến thức, làm giảm chất lượng học tập và hình thành thói quen ỷ lại vào máy tính thay vì tự suy nghĩ độc lập.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Comparison -->
+        <div id="comparison" class="tab-content">
+            <div class="card">
+                <h3 class="card-title-border">Bảng So Sánh Rủi Ro Giữa Các Ngành</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 0.95rem;">Bảng đối chiếu tổng quan rủi ro ứng dụng AI giữa 6 ngành trọng điểm để đúc rút mô hình quản trị.</p>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ngành</th>
+                                <th>Tác hại (Harm) dễ gặp nhất</th>
+                                <th>Failure Mode lặp lại</th>
+                                <th>Layer bắt đầu lỗi</th>
+                                <th style="text-align: center;">Mức độ rủi ro</th>
+                                <th>Vì sao?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. HR / Tuyển dụng</strong></td>
+                                <td>Thiên vị giới tính/sắc tộc, loại hồ sơ ứng viên bất công.</td>
+                                <td>Bias / fairness</td>
+                                <td>Model / Grounding</td>
+                                <td style="text-align: center;"><span class="badge badge-high">High</span></td>
+                                <td>Ảnh hưởng sinh kế con người, dễ dẫn đến các vụ kiện tụng phân biệt đối xử pháp lý.</td>
+                            </tr>
+                            <tr style="background-color: var(--primary-light);">
+                                <td><strong>2. Giáo dục / AI tutor</strong></td>
+                                <td>Kiến thức sai lệch, học sinh ỷ lại, lộ dữ liệu nhạy cảm trẻ em.</td>
+                                <td>Hallucination / Over-reliance</td>
+                                <td>Model / Grounding / Safety</td>
+                                <td style="text-align: center;"><span class="badge badge-high">Medium-High</span></td>
+                                <td>Tác động đến trẻ em nhạy cảm; sai sót chấm điểm cản trở cơ hội học tập lâu dài.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Y tế / Health assistant</strong></td>
+                                <td>Chẩn đoán sai bệnh, khuyên y tế nguy hiểm, chậm trễ cấp cứu.</td>
+                                <td>Harmful advice / Hallucination</td>
+                                <td>Safety / Model</td>
+                                <td style="text-align: center;"><span class="badge badge-critical">Critical</span></td>
+                                <td>Liên quan trực tiếp tới tính mạng con người. Sai sót cực kỳ khó đảo ngược.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Mobility / Auto-driving</strong></td>
+                                <td>Va chạm giao thông gây thương vong, mất lái ngoài đường thực.</td>
+                                <td>Physical safety / Escalation</td>
+                                <td>Model / Safety / UX</td>
+                                <td style="text-align: center;"><span class="badge badge-critical">Critical</span></td>
+                                <td>Vận hành thiết bị cơ khí tốc độ cao trong môi trường vật lý hỗn loạn.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Media / News / Social</strong></td>
+                                <td>Lan truyền tin giả (deepfake), thao túng cử tri, chia rẽ xã hội.</td>
+                                <td>Misinformation / Misuse</td>
+                                <td>Safety / Model</td>
+                                <td style="text-align: center;"><span class="badge badge-high">High</span></td>
+                                <td>Quy mô ảnh hưởng cực lớn (blast radius khổng lồ), làm suy giảm lòng tin xã hội.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Content creator</strong></td>
+                                <td>Vi phạm bản quyền, sản xuất nội dung rác, hủy hoại uy tín cá nhân.</td>
+                                <td>Bias / Misuse</td>
+                                <td>Model / UX</td>
+                                <td style="text-align: center;"><span class="badge badge-medium">Medium</span></td>
+                                <td>Thiệt hại chủ yếu về tài chính hoặc bản quyền, dễ dàng khắc phục hoặc đảo ngược.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title-border">Đúc Kết Thảo Luận Quản Trị AI</h3>
+                <div class="qa-container">
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <strong>Ngành nào có mức độ nghiêm trọng (Severity) tiềm năng cao nhất?</strong>
+                        </div>
+                        <div class="qa-answer">
+                            <strong>Y tế</strong> và <strong>Mobility (Xe tự lái)</strong>. Do sai sót trực tiếp dẫn đến thương vong vật lý (chấn thương, tử vong) đối với con người, đây là các rủi ro không thể đảo ngược được.
+                        </div>
+                    </div>
+                    
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <strong>Ngành nào có quy mô ảnh hưởng (Scale) tiềm năng lớn nhất?</strong>
+                        </div>
+                        <div class="qa-answer">
+                            <strong>Media / News / Social</strong> và <strong>Giáo dục</strong>. Một thuật toán phân phối tin tức sai lệch có thể tiếp cận hàng triệu cử tri chỉ trong vài phút. Một lỗi hệ thống AI chấm thi toàn bang có thể đánh trượt oan hàng trăm ngàn học sinh cùng lúc.
+                        </div>
+                    </div>
+                    
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <strong>Ngành nào xử lý dữ liệu nhạy cảm rõ rệt nhất?</strong>
+                        </div>
+                        <div class="qa-answer">
+                            <strong>Y tế</strong> (dữ liệu bệnh án cá nhân) và <strong>Giáo dục</strong> (dữ liệu hành vi và hội thoại của trẻ em dưới 13 tuổi). Các nhóm dữ liệu này được bảo hộ pháp lý đặc biệt bằng luật chuyên biệt như HIPAA và COPPA.
+                        </div>
+                    </div>
+                    
+                    <div class="qa-item">
+                        <div class="qa-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <strong>Ngành nào cần cơ chế giám sát con người (Human-in-the-loop) nhất?</strong>
+                        </div>
+                        <div class="qa-answer">
+                            <strong>Y tế</strong> và <strong>Giáo dục / Tuyển dụng</strong>. Quyết định y khoa cuối cùng phải do bác sĩ ký duyệt. Trong khi đó, việc chấm điểm hoặc sàng lọc hồ sơ bằng AI bắt buộc phải có quy trình phúc khảo bởi giáo viên hoặc chuyên viên nhân sự để tránh tính cứng nhắc, máy móc của thuật toán.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tab content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Deactivate all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show target tab content & activate button
+            document.getElementById(tabId).classList.add('active');
+            
+            // Find active button and highlight it
+            const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        // Case study switching logic
+        function switchCase(caseNum) {
+            // Hide all case details
+            const details = document.querySelectorAll('.case-detail-section');
+            details.forEach(detail => detail.classList.remove('active'));
+            
+            // Deactivate all case cards
+            const cards = document.querySelectorAll('.case-nav-card');
+            cards.forEach(card => card.classList.remove('active'));
+            
+            // Show target case detail & activate card
+            document.getElementById('case-details-' + caseNum).classList.add('active');
+            document.getElementById('case-card-' + caseNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
